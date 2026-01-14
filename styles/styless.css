@@ -1,0 +1,12 @@
+    .gradient-bg {
+      background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 50%, #B399D4 100%);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .pattern-bg {
+      background-image: url('https://wallpapers.com/images/hd/lisomorado-claro-lavanda-aqb5xvc7ln9l2f2o.jpg');
+      background-size: cover;
+      background-position: center;
+    }

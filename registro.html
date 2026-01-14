@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Tina's Dream Woven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="assets/img/logo-icon.png" />
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="styles/registro.css">
+
+    <script>
+    tailwind.config = {
+    theme: {
+        extend: {
+        colors: {
+            primary: '#B399D4',
+            secondary: '#E2C7FF',
+            accent: '#9575CD',
+            light: '#F3E5F5',
+            dark: '#4A148C',
+        },
+        fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+        },
+    },
+    },
+}
+</script>
+</head>
+
+<body class="flex flex-col items-center justify-center p-4">
+<!-- Botón de volver atrás personalizado -->
+<div class="w-full max-w-md mb-4">
+    <a href="T'SDW.html" class="inline-flex items-center text-purple-700 hover:text-purple-900 transition">
+        <i class="fas fa-arrow-left mr-2"></i>
+        <span>Volver a la página principal</span>
+    </a>
+</div>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-xl shadow-lg overflow-hidden">
+        
+        <!-- Encabezado -->
+        <div class="bg-gradient-to-r from-purple-500 to-purple-700 p-6 text-center">
+            <i class="fas fa-heart text-white text-4xl mb-2"></i>
+            <h1 class="text-2xl font-bold text-white">Regístrate en Tina's Dreams Woven</h1>
+        </div>
+        <!-- Formulario -->
+        <div class="p-6">
+            <form id="registerForm" class="space-y-4">
+                <!-- Selección de tipo de usuario -->
+                <div class="flex border-b">
+                    <button type="button" id="userTypeBtn" class="flex-1 py-2 font-medium text-purple-600 border-b-2 border-purple-500">
+                        <i class="fas fa-user mr-2"></i> Usuario
+                    </button>
+                </div>
+                <!-- Campos comunes -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre completo</label>
+                    <input type="text" id="name" name="name" required
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <p id="nameError" class="text-error hidden">Por favor ingresa tu nombre</p>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <p id="emailError" class="text-error hidden">Por favor ingresa un email válido</p>
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+                    <div class="relative">
+                        <input type="password" id="password" name="password" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <button type="button" class="absolute right-3 top-3 text-gray-500 hover:text-purple-600 toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="passwordError" class="text-error hidden hidden">La contraseña debe tener al menos 6 caracteres</p>
+                    <ul class="text-xs text-gray-500 mt-1 pl-4 list-disc">
+                        <li>Mínimo 6 caracteres</li>
+                        <li>Al menos un número</li>
+                        <li>Al menos un carácter especial</li>
+                    </ul>
+                </div>
+                <div>
+                    <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirmar contraseña</label>
+                    <div class="relative">
+                        <input type="password" id="confirmPassword" name="confirmPassword" required
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <button type="button" class="absolute right-3 top-3 text-gray-500 hover:text-purple-600 toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="confirmError" class="text-error hidden">Las contraseñas no coinciden</p>
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" id="terms" name="terms" required
+                    class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                    <label for="terms" class="ml-2 block text-sm text-gray-700"> Acepto los <a href="#" class="text-purple-600 hover:underline">Términos y condiciones</a>
+                    </label>
+                </div>
+                <p id="termsError" class="text-error hidden">Debes aceptar los términos y condiciones</p>
+                <button type="submit" class="w-full bg-purple-500 text-white py-3 rounded-lg hover:bg-purple-600 transition font-semibold"> Crear cuenta </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <p class="text-gray-600">¿Ya tienes cuenta? <a href="login.html" class="text-purple-600 hover:underline">Inicia sesión</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="scripts/registro.js"></script>
+</body>
+</html>

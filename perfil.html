@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Tina's Dream Woven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="assets/img/logo-icon.png" />
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="styles/perfil.css">
+
+    <script>
+    tailwind.config = {
+    theme: {
+        extend: {
+        colors: {
+            primary: '#B399D4',
+            secondary: '#E2C7FF',
+            accent: '#9575CD',
+            light: '#F3E5F5',
+            dark: '#4A148C',
+        },
+        fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+        },
+    },
+    },
+}
+</script>
+</head>
+
+<body class="bg-light text-dark min-h-screen">
+
+<header class="bg-white shadow sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+        <i class="fas fa-heart text-accent text-2xl"></i>
+        <a href="#" class="text-lg font-serif font-bold">Tina's Dreams Woven</a>
+</div>
+    <div class="flex items-center gap-4">
+        <a href="inicio2.html" class="text-sm px-3 py-2 hover:text-accent">Inicio</a>
+        <button id="logoutBtn" class="text-sm bg-primary text-white px-3 py-2 rounded-full hover:bg-accent">Cerrar sesión</button>
+    </div>
+    </div>
+  </header>
+  
+  <!-- Contenedor principal -->
+  <main class="max-w-7xl mx-auto p-6">
+    
+    <!-- Tarjeta de perfil -->
+    <section class="bg-white rounded-2xl shadow p-6 grid md:grid-cols-3 gap-6 items-start">
+      <!-- Columna izquierda: avatar + acciones -->
+      <div class="space-y-6 md:col-span-1">
+        <div class="avatar-blob p-4 flex flex-col items-center">
+          <div class="w-36 h-36 rounded-full overflow-hidden shadow">
+            <!-- Avatar: reemplaza src por la imagen del usuario -->
+            <img src="assets/img/logo-icon.png" alt="Avatar del Usuario">
+          </div>
+          <h2 id="displayName" class="mt-4 text-2xl font-semibold font-serif">Valentina González</h2>
+          <p id="displayRole" class="text-sm text-gray-600">Miembro · Comunidad Tejedora</p>
+          
+          <div class="mt-4 flex gap-3">
+            <button id="openEditBtn" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-accent transition">
+              <i class="fas fa-user-edit mr-2"></i>Editar perfil
+            </button>
+            <button id="messageBtn" class="border border-primary text-primary px-4 py-2 rounded-full hover:bg-primary hover:text-white transition">
+              <i class="fas fa-envelope mr-2"></i>Mensaje
+            </button>
+          </div>
+        </div>
+
+        <!-- Estadísticas rápidas -->
+        <div class="bg-light rounded-lg p-4 text-center">
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <div class="text-xl font-bold">24</div>
+              <div class="text-xs text-gray-600">Productos</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold">12</div>
+              <div class="text-xs text-gray-600">Patrones</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold">1.5k</div>
+              <div class="text-xs text-gray-600">Seguidores</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enlaces rápidos -->
+        <nav class="space-y-2">
+          <a href="#pedidos" class="block text-sm px-3 py-2 rounded hover:bg-white/60">Ver pedidos</a>
+          <a href="#mis-patrones" class="block text-sm px-3 py-2 rounded hover:bg-white/60">Mis patrones</a>
+          <a href="#tutoriales" class="block text-sm px-3 py-2 rounded hover:bg-white/60">Mis tutoriales</a>
+        </nav>
+      </div>
+
+      <!-- Columna central: pestañas y contenido -->
+      <div class="md:col-span-2">
+        <!-- Header de perfil (info breve) -->
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-xl font-semibold">Perfil</h3>
+            <p class="text-sm text-gray-600">Información pública y actividad reciente</p>
+          </div>
+          <div class="text-sm text-gray-500">Miembro desde <strong>ene 2025</strong></div>
+        </div>
+
+        <!-- Pestañas -->
+        <div class="mb-6">
+          <div id="tabs" class="flex flex-wrap gap-2 border-b pb-3">
+            <button data-tab="resumen" class="tab-btn px-4 py-2 rounded-t-lg bg-white text-dark shadow-sm active">Resumen</button>
+            <button data-tab="pedidos" class="tab-btn px-4 py-2 rounded-t-lg bg-white text-dark shadow-sm">Pedidos</button>
+            <button data-tab="patrones" class="tab-btn px-4 py-2 rounded-t-lg bg-white text-dark shadow-sm">Patrones</button>
+            <button data-tab="tutoriales" class="tab-btn px-4 py-2 rounded-t-lg bg-white text-dark shadow-sm">Tutoriales</button>
+            <button data-tab="ajustes" class="tab-btn px-4 py-2 rounded-t-lg bg-white text-dark shadow-sm">Ajustes</button>
+          </div>
+
+          <!-- Contenido de pestañas -->
+          <div id="tabContent" class="mt-6">
+            <!-- Resumen -->
+            <div data-content="resumen" class="tab-content">
+              <h4 class="font-semibold mb-2">Sobre mí</h4>
+              <p id="bio" class="text-gray-700 mb-4">
+                Hola, soy Valentina — amante del tejido y creadora de patrones. Me gusta experimentar con texturas y colores pasteles.
+              </p>
+
+              <h5 class="font-semibold mb-2">Actividad reciente</h5>
+              <ul class="space-y-3">
+                <li class="bg-white p-3 rounded-lg shadow-sm flex items-start gap-3">
+                  <i class="fas fa-upload mt-1 text-primary"></i>
+                  <div>
+                    <div class="text-sm font-semibold">Subiste el patrón "Bufanda Clásica"</div>
+                    <div class="text-xs text-gray-500">Hace 2 días</div>
+                  </div>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm flex items-start gap-3">
+                  <i class="fas fa-star mt-1 text-yellow-400"></i>
+                  <div>
+                    <div class="text-sm font-semibold">Recibiste una reseña 5★</div>
+                    <div class="text-xs text-gray-500">Hace 4 días</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Pedidos -->
+            <div data-content="pedidos" class="hidden tab-content">
+              <h4 class="font-semibold mb-4">Pedidos recientes</h4>
+              <div class="space-y-4">
+                <!-- Pedido ejemplo -->
+                <article class="bg-white p-4 rounded-lg shadow-sm flex justify-between items-center">
+                  <div class="flex items-center gap-4">
+                    <img src="assets/img/bufanda.jpg" alt="Bufanda" class="w-16 h-16 object-cover rounded">
+                    <div>
+                      <div class="font-semibold">Bufanda Primavera</div>
+                      <div class="text-xs text-gray-500">Cantidad: 1 · Fecha: 2025-10-15</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold">$25.000</div>
+                    <div class="text-xs text-gray-500">Estado: Enviado</div>
+                  </div>
+                </article>
+                <!-- más pedidos... -->
+              </div>
+            </div>
+
+            <!-- Patrones -->
+            <div data-content="patrones" class="hidden tab-content">
+              <h4 class="font-semibold mb-4">Mis patrones</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white p-3 rounded-lg shadow-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="assets/img/bufanda2.jpg" alt="Bufanda Clásica" class="w-16 h-16 object-cover rounded">
+                    <div>
+                      <div class="font-semibold">Bufanda Clásica</div>
+                      <div class="text-xs text-gray-500">Nivel: Principiante · Descargas: 125</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-sm">
+                  <div class="flex items-center gap-3">
+                    <img src="assets/img/oso.jpg" alt="Oso Amigurumi" class="w-16 h-16 object-cover rounded">
+                    <div>
+                      <div class="font-semibold">Osito Amigurumi</div>
+                      <div class="text-xs text-gray-500">Nivel: Intermedio · Descargas: 64</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tutoriales -->
+            <div data-content="tutoriales" class="hidden tab-content">
+              <h4 class="font-semibold mb-4">Mis tutoriales</h4>
+              <div class="space-y-3">
+                <div class="bg-white p-3 rounded-lg shadow-sm flex items-center gap-3">
+                  <div class="w-20 h-12 bg-gray-100 rounded overflow-hidden flex items-center justify-center">
+                    <i class="fas fa-play text-2xl text-accent"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold">Puntos básicos</div>
+                    <div class="text-xs text-gray-500">15 min · 1.2k visualizaciones</div>
+                  </div>
+                </div>
+                <!-- más tutoriales -->
+              </div>
+            </div>
+
+            <!-- Ajustes -->
+            <div data-content="ajustes" class="hidden tab-content">
+              <h4 class="font-semibold mb-4">Ajustes de la cuenta</h4>
+
+              <form id="settingsForm" class="space-y-4 bg-white p-4 rounded-lg shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-sm font-medium">Nombre completo</label>
+                    <input type="text" id="nameInput" class="mt-1 block w-full border rounded px-3 py-2" value="Valentina González">
+                  </div>
+                  <div>
+                    <label class="text-sm font-medium">Nombre de usuario</label>
+                    <input type="text" id="usernameInput" class="mt-1 block w-full border rounded px-3 py-2" value="valentina_g">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-sm font-medium">Email</label>
+                  <input type="email" id="emailInput" class="mt-1 block w-full border rounded px-3 py-2" value="valentina@example.com">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-sm font-medium">País</label>
+                    <input type="text" id="countryInput" class="mt-1 block w-full border rounded px-3 py-2" value="Colombia">
+                  </div>
+                  <div>
+                    <label class="text-sm font-medium">Idioma</label>
+                    <select id="languageSelect" class="mt-1 block w-full border rounded px-3 py-2">
+                      <option value="es">Español</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" id="newsletter" checked>
+                  <label for="newsletter" class="text-sm">Recibir noticias y promociones</label>
+                </div>
+
+                <div class="flex justify-end gap-3">
+                  <button type="button" id="cancelSettings" class="px-4 py-2 border rounded">Cancelar</button>
+                  <button type="submit" class="px-4 py-2 bg-primary text-white rounded hover:bg-accent">Guardar cambios</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sugerencias / tarjetas extras -->
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="bg-white p-4 rounded-lg shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm text-gray-500">Balance</div>
+                <div class="text-lg font-bold">$120.000</div>
+              </div>
+              <i class="fas fa-wallet text-2xl text-primary"></i>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-lg shadow-sm">
+            <div class="text-sm text-gray-500">Pendiente de envío</div>
+            <div class="text-lg font-bold">2 pedidos</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-lg shadow-sm">
+            <div class="text-sm text-gray-500">Favoritos</div>
+            <div class="text-lg font-bold">18</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal editar perfil -->
+  <div id="editModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-lg w-full max-w-2xl p-6 shadow-lg">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold">Editar perfil</h3>
+        <button id="closeEditModal" class="text-gray-500 hover:text-dark">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="editProfileForm" class="space-y-4">
+        <div class="flex items-center gap-4">
+          <div class="w-24 h-24 rounded-full overflow-hidden border">
+            <img id="avatarPreview" src="assets/img/logo-icon.png" alt="Avatar preview" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Cambiar avatar</label>
+            <input id="avatarInput" type="file" accept="image/*" class="text-sm">
+            <p class="text-xs text-gray-500 mt-1">Formatos: JPG, PNG. Máx 2 MB.</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm font-medium">Nombre completo</label>
+          <input id="fullName" type="text" class="mt-1 block w-full border rounded px-3 py-2" value="Valentina González" required>
+        </div>
+
+        <div>
+          <label class="text-sm font-medium">Biografía (breve)</label>
+          <textarea id="bioInput" rows="3" class="mt-1 block w-full border rounded px-3 py-2">Hola, soy Valentina; amante del tejido y creadora de patrones.</textarea>
+        </div>
+
+        <div class="flex justify-end gap-3">
+          <button type="button" id="cancelEdit" class="px-4 py-2 border rounded">Cancelar</button>
+          <button type="submit" class="px-4 py-2 bg-primary text-white rounded hover:bg-accent">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<!-- Scripts -->
+<script src="scripts/perfil.js"></script>
+</body>
+</html>

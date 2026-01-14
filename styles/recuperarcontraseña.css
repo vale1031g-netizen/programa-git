@@ -1,0 +1,15 @@
+body {
+    background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 50%, #B399D4 100%);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+.input-error {
+    border-color: #EF4444 !important;
+}
+
+.text-error {
+    color: #EF4444;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}

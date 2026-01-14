@@ -1,0 +1,27 @@
+body {
+    background: linear-gradient(135deg, #F3E5F5, #E1BEE7, #B399D4);
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 1px solid #DDD;
+    border-radius: 0.5rem;
+    outline: none;
+}
+
+.input-field:focus {
+    border-color: #B399D4;
+    box-shadow: 0 0 4px #B399D4;
+}
+
+.input-error {
+    border-color: #EF4444 !important;
+}
+
+.text-error {
+    color: #EF4444;
+    font-size: 0.875rem;
+}
